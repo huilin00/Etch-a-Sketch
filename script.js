@@ -23,10 +23,15 @@ function removeOldGrid() {
     Array.from(squares).forEach((square) => container.removeChild(square));
 }
 
+function clearGrid() {
+    const squares = document.querySelectorAll(".square");
+    Array.from(squares).forEach((square) => square.style.backgroundColor = "white");
+}
+
 
 const button = document.createElement("button");
-button.textContent = "Click to make a new grid";
-button.setAttribute("class", "new");
+button.textContent = "Build gird";
+button.setAttribute("class", "build");
 let newGridSize;
 button.addEventListener("click", function() {
     const userInput = prompt("Please enter the number of squares per side");
@@ -37,4 +42,14 @@ button.addEventListener("click", function() {
 container.before(button);
 
 makeNewGrid(16); // initialize the page with a 16 by 16 grid
+
+// add a clear button
+const clearButton = document.createElement("button");
+clearButton.setAttribute("class", "clear");
+clearButton.textContent = "Clear gird";
+clearButton.addEventListener("click", function() {
+    clearGrid();
+});
+button.after(clearButton);
+
 
